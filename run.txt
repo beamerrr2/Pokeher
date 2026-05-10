@@ -1,0 +1,20 @@
+cd C:\Users\itsbe\Downloads\poker_research-master\build\Release
+.\poker_bot.exe
+
+cd C:\Users\itsbe\Downloads\poker_research-master\build\Release
+Remove-Item logs\poker_model.pt -ErrorAction SilentlyContinue
+.\poker_bot.exe
+
+cd C:\Users\itsbe\Downloads\poker_research-master\build
+cmake -G "Visual Studio 17 2022" -A x64 ..
+cmake --build . --config Release
+cd Release
+.\poker_bot.exe
+
+Remove-Item "C:\Users\itsbe\Downloads\poker_research-master\build\Release\logs\poker_model.pt" -ErrorAction SilentlyContinue
+
+
+cd C:\Users\itsbe\Downloads\poker_research-master\build\Release
+.\poker_bot.exe
+
+cmake --build . --config Release 2>&1 | Where-Object { $_ -match "error C|error LNK|poker_bot.exe" } | Select-Object -Last 5; echo "EXIT:$LASTEXITCODE"
